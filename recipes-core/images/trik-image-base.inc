@@ -1,4 +1,4 @@
-PR="r9"
+PR="r10"
 DESCRIPTION = "TRIK core base v2"
 IMAGE_FEATURES += "package-management x11-base"
 IMAGE_INSTALL = "packagegroup-base \
@@ -23,6 +23,7 @@ IMAGE_INSTALL = "packagegroup-base \
 		formfactor \
 		coreutils \
 		mini-x-session \
+		cutekeyboard \
 		trik-uart-ppp \
 		trik-mems \
 		python3-pip \

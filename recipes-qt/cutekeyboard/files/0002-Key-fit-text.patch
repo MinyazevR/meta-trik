@@ -1,0 +1,17 @@
+Subject: [PATCH] Key: shrink text to fit the button
+
+Tall or narrow keys (e.g. Enter in the numeric layout) must keep their label
+inside the button instead of overflowing it.
+
+---
+--- a/src/qml/Key.qml
++++ b/src/qml/Key.qml
+@@ -94,6 +94,8 @@
+                 pixelSize: key.height * 0.4
+                 capitalization: InputEngine.uppercase ? Font.AllUppercase : Font.MixedCase
+             }
++            fontSizeMode: Text.Fit
++            minimumPixelSize: 8
+ 
+         }
+ 

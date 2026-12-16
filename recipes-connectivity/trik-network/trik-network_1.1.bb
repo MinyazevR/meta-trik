@@ -15,10 +15,11 @@ SRC_URI="\
          file://trik-wifi-ap.target \
          file://wifi-station.network \
          file://wifi-ap.network \
+         file://sys-subsystem-net-devices-wlan0.device.d/10-trik-timeout.conf \
          "
 RDEPENDS:${PN} += "hostapd wpa-supplicant coreutils iw"
 
-FILES:${PN} += "${datadir}/trik ${libexecdir}/trik ${sysconfdir}/trik/set_wifi_mode.sh ${systemd_system_unitdir}"
+FILES:${PN} += "${datadir}/trik ${libexecdir}/trik ${sysconfdir}/trik/set_wifi_mode.sh ${systemd_system_unitdir} ${sysconfdir}/systemd/system/sys-subsystem-net-devices-wlan0.device.d"
 
 S = "${WORKDIR}"
 
@@ -43,4 +44,9 @@ do_install() {
 	install -d ${D}${datadir}/trik/networkd
 	install -m 0644 ${S}/wifi-station.network ${D}${datadir}/trik/networkd/
 	install -m 0644 ${S}/wifi-ap.network ${D}${datadir}/trik/networkd/
+
+	# Do not stall boot for 90 s when there is no wlan0 radio.
+	install -d ${D}${sysconfdir}/systemd/system/sys-subsystem-net-devices-wlan0.device.d
+	install -m 0644 ${WORKDIR}/sys-subsystem-net-devices-wlan0.device.d/10-trik-timeout.conf \
+		${D}${sysconfdir}/systemd/system/sys-subsystem-net-devices-wlan0.device.d/
 }
